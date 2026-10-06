@@ -18,3 +18,4 @@
 - COGDEV-19(UX01): 연결선/회전 가시화, 선택·탭·키보드·드래그 조작과 반응형 트레이, 진행/판정 안내 개선. 56개 모델 테스트와 Chrome E2E 12개, lint/build 통과. 3개 viewport 및 1024×768 주요 버튼 노출 확인, 리뷰 발견 회귀 2개 수정 후 재검토 통과. [검증 상세·화면](./ux-improvements.md)
 - COGDEV-20(UX02): 보드 확대·64px 버튼·아기자기한 놀이 디자인. 글꼴 로딩 뒤 셀 크기와 터치 선택/회전/배치/회수 검증. 5조각 가로 버튼 겹침 회귀를 수정했다. 57개 unit, Chrome E2E 14개, lint/build 통과. [측정값·화면](./ux-touch-design.md)
 - COGDEV-21(UX03): 터치 효과음·자동 정답 폭죽. 67 unit,Chrome/WebKit 각각18 E2E 및 비영 오디오 신호 확인. stale resume 실패 경합 수정, 음소거 저장·백그라운드 복귀·자동 성공/수동 힌트 검증. [상세](./ux-sound-celebration.md)
+- COGDEV-22(UX04): 토끼 SVG/PNG/ICO와 Apple touch icon 추가. Chrome/WebKit에서 head 링크·정적 이미지 응답·디코딩 크기 확인, lint/build 통과. [파비콘](./favicon.md)

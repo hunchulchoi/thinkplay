@@ -48,3 +48,6 @@
 
 - [COGDEV-21 · iPad 웹 효과음·자동 축하](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/issues/65df81a2-3242-48ee-b220-be864af94f66/)
 - [UX03 설계·오디오 검증·화면](https://plane.devfor.link/zodiac/pages/38be0cad-99f4-4e4b-865d-ac74cdcd4121/)
+
+- [COGDEV-22 · 파비콘](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/issues/dc38b1ed-9b2a-4e97-9c2e-97c10d73f47f/)
+- [UX04 파비콘 문서](https://plane.devfor.link/zodiac/pages/0cbc33cf-246c-4a27-8b78-f29015834632/)

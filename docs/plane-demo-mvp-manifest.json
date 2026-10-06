@@ -173,6 +173,13 @@
       "name": "[데모 UX03] iPad 웹 터치 효과음과 소리 설정",
       "module": "M04",
       "linked": true
+    },
+    "UX04": {
+      "id": "dc38b1ed-9b2a-4e97-9c2e-97c10d73f47f",
+      "identifier": "COGDEV-22",
+      "name": "[데모 UX04] 토끼 브랜드 파비콘 추가",
+      "module": "M04",
+      "linked": true
     }
   },
   "pages": {
@@ -211,6 +218,10 @@
     "ux03": {
       "id": "38be0cad-99f4-4e4b-865d-ac74cdcd4121",
       "name": "UX03 터치 효과음·자동 완성 축하"
+    },
+    "ux04": {
+      "id": "0cbc33cf-246c-4a27-8b78-f29015834632",
+      "name": "UX04 토끼 브랜드 파비콘"
     }
   },
   "project_url": "https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b"
