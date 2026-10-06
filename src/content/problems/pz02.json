@@ -4,7 +4,7 @@
   "title": "조각을 돌려요",
   "difficulty": "medium",
   "boardSize": 5,
-  "instruction": "첫 조각을 돌려 길을 이어 보세요.",
+  "instruction": "세로로 긴 조각을 돌려 가로 길을 이어 보세요.",
   "ruleType": "connection-path-v1",
   "pieces": [
     {
@@ -14,6 +14,14 @@
       "cells": [
         {
           "row": 0,
+          "col": 0,
+          "ports": [
+            "N",
+            "S"
+          ]
+        },
+        {
+          "row": 1,
           "col": 0,
           "ports": [
             "N",
@@ -70,7 +78,7 @@
   ],
   "start": {
     "row": 2,
-    "col": 1,
+    "col": 0,
     "port": "W"
   },
   "end": {
@@ -84,7 +92,7 @@
       {
         "instanceId": "turn",
         "row": 2,
-        "col": 1,
+        "col": 0,
         "rotation": 90
       },
       {

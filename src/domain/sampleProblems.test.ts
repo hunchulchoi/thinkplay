@@ -4,6 +4,7 @@ import pz03 from '../content/problems/pz03.json?raw';
 import { describe, expect, it } from 'vitest';
 import { evaluateSolution } from './rules';
 import { parseProblem } from './problemSchema';
+import { rotatePieceCells } from './rotation';
 import type { Placement, ProblemDefinition } from './problem';
 
 function readProblem(id: string) {
@@ -27,6 +28,10 @@ describe('three original sample puzzles', () => {
 
   it('requires a quarter turn in the rotation puzzle', () => {
     const p = validated('PZ02');
+    const turningPiece = p.pieces.find((piece) => piece.instanceId === 'turn')!;
+    expect(turningPiece.cells).toHaveLength(2);
+    expect(rotatePieceCells(turningPiece.cells, 0).map(({ row, col }) => [row, col])).toEqual([[0, 0], [1, 0]]);
+    expect(rotatePieceCells(turningPiece.cells, 1).map(({ row, col }) => [row, col])).toEqual([[0, 1], [0, 0]]);
     expect(evaluateSolution(p, p.referenceSolutions[0]!).status).toBe('correct');
     expect(evaluateSolution(p, noRotation(p))).toMatchObject({ status: 'incorrect', reason: 'path-not-connected' });
   });
