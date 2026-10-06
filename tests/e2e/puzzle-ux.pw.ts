@@ -9,6 +9,7 @@ async function openPuzzle(page: Page, title: string) {
 }
 
 test('fixed pieces show paths and solve through selection and board taps', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
   await openPuzzle(page, '길을 이어요');
   await expect(page.locator('.piece-road')).toHaveCount(3);
   await page.getByRole('button', { name: '조각 1 선택' }).click();
@@ -19,8 +20,10 @@ test('fixed pieces show paths and solve through selection and board taps', async
     await page.getByRole('button', { name: `3행 ${index + 1}열에 놓기`, exact: true }).click();
   }
   await expect(page.getByText('3 / 3 조각')).toBeVisible();
-  await page.getByRole('button', { name: '완성 확인' }).click();
   await expect(page.getByText('길을 완성했어요!')).toBeVisible();
+  await expect(page.getByTestId('celebration')).toBeVisible();
+  const next = await page.getByRole('button', { name: '다음 퍼즐' }).boundingBox();
+  expect(next!.y + next!.height).toBeLessThanOrEqual(768);
   await page.getByRole('button', { name: '다음 퍼즐' }).click();
   await expect(page.getByText('조각을 돌려요', { exact: true })).toBeVisible();
 });
@@ -39,7 +42,6 @@ test('rotated paths are visible and a selected piece can return to its tray', as
   await page.getByRole('button', { name: '3행 3열에 놓기', exact: true }).click();
   await page.getByRole('button', { name: '조각 3 선택' }).click();
   await page.getByRole('button', { name: '3행 4열에 놓기', exact: true }).click();
-  await page.getByRole('button', { name: '완성 확인' }).click();
   await expect(page.getByText('길을 완성했어요!')).toBeVisible();
 });
 
@@ -148,8 +150,7 @@ test('the three puzzles reach completion and show solved progress in the list', 
       if (index === 1 && piece === 0) await page.getByRole('button', { name: '선택한 조각 회전' }).click();
       await page.getByRole('button', { name: `3행 ${col}열에 놓기`, exact: true }).click();
     }
-    await page.getByRole('button', { name: '완성 확인' }).click();
-    await expect(page.getByText('길을 완성했어요!')).toBeVisible();
+      await expect(page.getByText('길을 완성했어요!')).toBeVisible();
     await page.getByRole('button', { name: index === 2 ? '모두 풀었어요' : '다음 퍼즐' }).click();
   }
   await expect(page.getByRole('heading', { name: '세 가지 퍼즐을 모두 풀었어요!' })).toBeVisible();
@@ -163,7 +164,6 @@ test('solving only the last puzzle returns to the list with one completed puzzle
     await page.getByRole('button', { name: `조각 ${index + 1} 선택` }).click();
     await page.getByRole('button', { name: `3행 ${col}열에 놓기`, exact: true }).click();
   }
-  await page.getByRole('button', { name: '완성 확인' }).click();
   await page.getByRole('button', { name: '다른 퍼즐 고르기' }).click();
   await expect(page.getByText('1 / 3 완료')).toBeVisible();
   await expect(page.getByRole('heading', { name: '세 가지 퍼즐을 모두 풀었어요!' })).toHaveCount(0);
@@ -175,7 +175,6 @@ test('returning to the list during next-puzzle loading ignores the late response
     await page.getByRole('button', { name: `조각 ${index} 선택` }).click();
     await page.getByRole('button', { name: `3행 ${index + 1}열에 놓기`, exact: true }).click();
   }
-  await page.getByRole('button', { name: '완성 확인' }).click();
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });
   await page.route('**/pz02.json', async (route) => { await gate; await route.continue(); });
@@ -248,4 +247,27 @@ test('five-piece content keeps wrapped touch controls inside the landscape board
   await page.getByRole('button', { name: '3행 1열에 놓기', exact: true }).click();
   await page.getByRole('button', { name: '선택한 조각 트레이로' }).click();
   await expect(page.getByText('0 / 5 조각')).toBeVisible();
+});
+
+
+test('unfinished paths allow manual hints and reduced motion suppresses fireworks', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openPuzzle(page, '길을 이어요');
+  await page.getByRole('button', { name: '완성 확인' }).click();
+  await expect(page.getByText('조각 3개를 더 놓아 보세요. 모든 빈칸을 채울 필요는 없어요.')).toBeVisible();
+  for (let index = 1; index <= 3; index++) {
+    await page.getByRole('button', { name: `조각 ${index} 선택` }).click();
+    await page.getByRole('button', { name: `2행 ${index + 1}열에 놓기`, exact: true }).click();
+  }
+  await expect(page.getByTestId('celebration')).toHaveCount(0);
+  await page.getByRole('button', { name: '완성 확인' }).click();
+  await expect(page.getByText('흰 선이 끊긴 곳을 찾아 조각을 옮겨 보세요.')).toBeVisible();
+  for (let index = 1; index <= 3; index++) {
+    await page.getByRole('button', { name: `조각 ${index} 선택` }).click();
+    await page.getByRole('button', { name: `3행 ${index + 1}열에 놓기`, exact: true }).click();
+  }
+  await expect(page.getByText('길을 완성했어요!')).toBeVisible();
+  await expect(page.getByTestId('celebration')).toBeHidden();
+  await page.getByRole('button', { name: '선택한 조각 트레이로' }).click();
+  await expect(page.getByRole('button', { name: '완성 확인' })).toBeVisible();
 });

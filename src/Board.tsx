@@ -1,3 +1,5 @@
+import { Celebration } from './Celebration';
+import type { SoundEffect } from './audio/soundEffects';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { beginDrag, endDrag, moveDrag, type DragSession, type Point } from './input/dragSession';
 import { snapPointToGrid } from './domain/placement';
@@ -11,7 +13,9 @@ type Props = {
   renderer: 'pixi' | 'svg';
   problem: ProblemDefinition;
   placements: Record<string, Placement>;
-  onPlacementChange: (instanceId: string, placement: Placement | null) => void;
+  onPlacementChange: (instanceId: string, placement: Placement | null) => boolean;
+  onSound: (effect: SoundEffect) => Promise<void>;
+  celebrating: boolean;
 };
 
 function pieceCells(problem: ProblemDefinition, id: string, rotation: QuarterTurn) {
@@ -74,7 +78,7 @@ function drawScene(root: import('pixi.js').Container, pixi: typeof import('pixi.
   root.addChild(markers);
 }
 
-export function Board({ renderer, problem, placements, onPlacementChange }: Props) {
+export function Board({ renderer, problem, placements, onPlacementChange, onSound, celebrating }: Props) {
   const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1000px) and (orientation: landscape)').matches);
   const layout = boardLayout(problem, wide);
   const [displayPreview, setDisplayPreview] = useState<Preview | null>(null);
@@ -158,10 +162,11 @@ export function Board({ renderer, problem, placements, onPlacementChange }: Prop
       setMessage(check.reason === 'overlap' ? '다른 조각이 있는 자리예요. 빈칸을 골라 주세요.' : '조각 전체가 들어가도록 보드 안쪽을 골라 주세요.');
       return;
     }
-    onPlacementChange(selectedId, candidate);
+    if (!onPlacementChange(selectedId, candidate)) void onSound('place');
     setMessage('놓았어요! 길의 선이 서로 이어지는지 살펴보세요.');
   };
   const selectPiece = (id: string) => {
+    void onSound('select');
     setSelectedId(id);
     const number = problem.pieces.findIndex((piece) => piece.instanceId === id) + 1;
     setMessage(`${number}번 조각을 골랐어요. 놓을 빈칸을 눌러 주세요.`);
@@ -213,10 +218,11 @@ export function Board({ renderer, problem, placements, onPlacementChange }: Prop
     const candidate = candidateAt(problem, id, { x: point.x - grabOffset.current.x, y: point.y - grabOffset.current.y }, rotation, placements);
     const result = endDrag(cancelled ? { ...session.current, cancelled: true } : session.current, event.pointerId, { zone, valid: candidate.valid });
     if (result.status === 'placed') {
-      onPlacementChange(id, candidate.candidate);
+      if (!onPlacementChange(id, candidate.candidate)) void onSound('place');
       setMessage('놓았어요! 길의 선이 서로 이어지는지 살펴보세요.');
     } else if (result.status === 'returned') {
       onPlacementChange(id, null);
+      void onSound('return');
       setTrayTurns((current) => ({ ...current, [id]: rotation }));
       setMessage('조각을 트레이로 가져왔어요. 다시 놓아 볼까요?');
     } else {
@@ -230,26 +236,30 @@ export function Board({ renderer, problem, placements, onPlacementChange }: Prop
   const rotateSelected = () => {
     if (!selectedId || isDragging || nextRotation === null) return;
     const placement = placements[selectedId];
+    let correct = false;
     if (placement) {
       const candidate = { ...placement, rotation: nextRotation };
       if (!validatePlacement(problem, candidate, Object.values(placements)).valid) {
         setMessage('돌릴 공간이 부족해요. 빈 곳으로 옮기거나 트레이에서 돌려 보세요.');
         return;
       }
-      onPlacementChange(selectedId, candidate);
+      correct = onPlacementChange(selectedId, candidate);
     } else setTrayTurns((current) => ({ ...current, [selectedId]: nextRotation }));
+    if (!correct) void onSound('rotate');
     setMessage('돌렸어요. 조각 위 길의 방향도 함께 바뀌었어요.');
   };
   const returnSelected = () => {
     if (!selectedId || !placements[selectedId] || isDragging) return;
     setTrayTurns((current) => ({ ...current, [selectedId]: selectedRotation }));
     onPlacementChange(selectedId, null);
+    void onSound('return');
     setMessage('조각을 트레이로 가져왔어요. 다시 놓아 볼까요?');
   };
 
   return <div className={`board-frame ${wide ? 'wide' : ''}`}>
     <div className="board-legend"><span>시작 <b>●</b> → 끝 <b>◎</b></span>{problem.checkpoints.length > 0 && <span>✦ 별도 지나가요</span>}</div>
     <div className="board-surface">
+    {celebrating && <Celebration />}
     <div className={`board-stage ${renderer} ${isDragging ? 'dragging' : ''}`} style={renderer === 'pixi' ? { aspectRatio: `${layout.width}/${layout.height}` } : undefined} ref={host} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={(event) => finish(event, false)} onPointerCancel={(event) => finish(event, true)} onLostPointerCapture={(event) => finish(event, true)}>
       {renderer === 'svg' && <svg viewBox={`0 0 ${layout.width} ${layout.height}`} role="group" aria-label="퍼즐 보드와 조각 트레이">
         <rect x="10" y="34" width="312" height="312" rx="18" fill="#e9e1f3" stroke="#dacbe7" strokeWidth="2" />

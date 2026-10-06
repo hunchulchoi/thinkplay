@@ -166,6 +166,13 @@
       "name": "[데모 UX02] 큰 터치 보드와 아기자기한 놀이 디자인",
       "module": "M04",
       "linked": true
+    },
+    "UX03": {
+      "id": "65df81a2-3242-48ee-b220-be864af94f66",
+      "identifier": "COGDEV-21",
+      "name": "[데모 UX03] iPad 웹 터치 효과음과 소리 설정",
+      "module": "M04",
+      "linked": true
     }
   },
   "pages": {
@@ -200,6 +207,10 @@
     "ux02": {
       "id": "0783f24a-301a-41ff-a0c3-08b5e36a0523",
       "name": "UX02 큰 터치 보드·놀이 디자인"
+    },
+    "ux03": {
+      "id": "38be0cad-99f4-4e4b-865d-ac74cdcd4121",
+      "name": "UX03 터치 효과음·자동 완성 축하"
     }
   },
   "project_url": "https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b"

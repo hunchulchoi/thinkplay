@@ -45,3 +45,6 @@
 
 - [COGDEV-20 · 큰 터치 보드·놀이 디자인](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/issues/8373633d-0136-4be4-8192-19eaf2a6d4ab/)
 - [UX02 변경 내용·화면](https://plane.devfor.link/zodiac/pages/0783f24a-301a-41ff-a0c3-08b5e36a0523/)
+
+- [COGDEV-21 · iPad 웹 효과음·자동 축하](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/issues/65df81a2-3242-48ee-b220-be864af94f66/)
+- [UX03 설계·오디오 검증·화면](https://plane.devfor.link/zodiac/pages/38be0cad-99f4-4e4b-865d-ac74cdcd4121/)

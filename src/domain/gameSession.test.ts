@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceAfterSuccess, assessSession, createPuzzleSession, resetPuzzleSession, setSessionPlacement } from './gameSession';
+import { advanceAfterSuccess, assessSession, createPuzzleSession, resetPuzzleSession, setSessionPlacement, placeWithAutoCheck } from './gameSession';
 import type { Placement, ProblemDefinition } from './problem';
 
 const problem: ProblemDefinition = {
@@ -36,4 +36,15 @@ describe('problem session flow', () => {
     const filled = solution.reduce((session, item) => setSessionPlacement(session, item.instanceId, item), createPuzzleSession('PZ01'));
     expect(resetPuzzleSession(filled, 'PZ02')).toEqual(createPuzzleSession('PZ02'));
   });
+
+  it('automatically celebrates only a complete connected path, preserving free retries', () => {
+   let session = createPuzzleSession(problem.id);
+   for (const piece of solution.slice(0, 2)) session = placeWithAutoCheck(session, problem, piece.instanceId, piece);
+   expect(session.assessment).toBe('idle');
+   session = placeWithAutoCheck(session, problem, 'c', { ...solution[2]!, row: 1 });
+   expect(session.assessment).toBe('idle');
+   session = placeWithAutoCheck(session, problem, 'c', solution[2]!);
+   expect(session.assessment).toBe('correct');
+   expect(placeWithAutoCheck(session, problem, 'c', null).assessment).toBe('idle');
+ });
 });

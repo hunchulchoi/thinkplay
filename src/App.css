@@ -124,7 +124,7 @@ h2 { font-size: 28px; margin: 12px 0; }
 .answer-panel.incorrect .answer-message, .answer-panel.incomplete .answer-message { color: #986d44; }
 .answer-actions { display: flex; gap: 12px; }
 .answer-actions > button { flex: 1; padding: 12px; }
-.success-message { display: inline-flex; align-items: center; gap: 8px; font-family: 'Jua', system-ui; color: #6b945b; font-size: 23px; }
+.success-message { display: inline-flex; align-items: center; gap: 8px; font-family: 'Jua', system-ui; color: #6b945b; font-size: 21px; line-height: 1.2; }
 .success-message > span { color: #d5a141; animation: success-pop .55s ease-out both; }
 .complete-star { display: block; font-size: 58px; color: #deb458; margin-bottom: 15px; }
 .complete-card .eyebrow { display: block; }
@@ -189,3 +189,16 @@ footer { display: flex; justify-content: space-between; gap: 12px; margin: 28px 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+.header-tools { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.prompt-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sound-toggle { display: grid; place-items: center; width: 50px; min-height: 50px; padding: 12px; border: 2px solid #dfcde9; border-radius: 17px; background: #f5edf8; color: #786090; }
+.sound-toggle[aria-pressed="false"] { color: #938779; background: #faf4ea; border-color: #e4d7c2; }
+.sound-toggle svg { width: 22px; height: 22px; }
+.celebration { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; border-radius: 25px; }
+.celebration i { position: absolute; top: 42%; left: 50%; width: 10px; height: 16px; border-radius: 3px; opacity: 0; animation: confetti-burst .95s ease-out var(--delay) both; }
+.celebration i:nth-child(3n) { border-radius: 50%; width: 12px; height: 12px; }
+.celebration > span { position: absolute; top: 38%; left: calc(50% - 28px); color: #e2b347; font-size: 56px; animation: celebration-star .9s ease-out both; }
+@keyframes confetti-burst { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); } }
+@keyframes celebration-star { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(.8) translateY(-45px); } }
+@media (prefers-reduced-motion: reduce) { .celebration { display: none; } }
