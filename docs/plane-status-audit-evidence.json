@@ -1,0 +1,135 @@
+{
+  "url": "https://thinkplay.devfor.link/",
+  "pageErrors": [],
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844,
+      "helpTop": 1112.6875,
+      "helpVisibleInViewport": false,
+      "scrollAfterHelp": 0,
+      "bannerFont": "10px",
+      "footerFont": "10px",
+      "resetImmediately": true,
+      "dialogs": 0,
+      "listImmediately": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "helpTop": 1328.359375,
+      "helpVisibleInViewport": false,
+      "scrollAfterHelp": 0,
+      "bannerFont": "10px",
+      "footerFont": "11px",
+      "resetImmediately": true,
+      "dialogs": 0,
+      "listImmediately": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "helpTop": 782.09375,
+      "helpVisibleInViewport": false,
+      "scrollAfterHelp": 0,
+      "bannerFont": "10px",
+      "footerFont": "11px",
+      "resetImmediately": true,
+      "dialogs": 0,
+      "listImmediately": true
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "PZ01",
+      "automaticSuccess": true,
+      "burstCenter": 506.20310974121094,
+      "gridCenter": 256.8151626586914,
+      "stageCenter": 512
+    },
+    {
+      "id": "PZ02",
+      "automaticSuccess": true,
+      "burstCenter": 506.20310974121094,
+      "gridCenter": 256.8151626586914,
+      "stageCenter": 512
+    },
+    {
+      "id": "PZ03",
+      "automaticSuccess": true,
+      "burstCenter": 506.20310974121094,
+      "gridCenter": 256.8151626586914,
+      "stageCenter": 512,
+      "trayLabels": [
+        {
+          "text": "1번 ✓",
+          "x": 132.695556640625,
+          "y": 660.1051025390625
+        },
+        {
+          "text": "2번 ✓",
+          "x": 252.15374755859375,
+          "y": 660.1051025390625
+        },
+        {
+          "text": "3번 ✓",
+          "x": 175.8515625,
+          "y": 767.9361572265625
+        }
+      ]
+    }
+  ],
+  "initialTitle": "깨어나는 중입니다",
+  "initialText": "💻\n💾\n🤖\n🙂\n웹앱을 사용하지 않아 잠들었다가\n깨어나는 중입니다\n\n잠시만 기다려 주세요. 준비가 끝나면 자동으로 열립니다.\n\nthinkplay.devfor.link",
+  "faviconLinks": [
+    {
+      "href": "/favicon-32.png",
+      "type": "image/png"
+    },
+    {
+      "href": "/favicon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "href": "/apple-touch-icon.png",
+      "type": null
+    }
+  ],
+  "assets": [
+    {
+      "path": "/favicon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml"
+    },
+    {
+      "path": "/favicon-32.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "contentType": "image/x-icon"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/html"
+    },
+    {
+      "path": "/foo",
+      "status": 200,
+      "contentType": "text/html"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "contentType": "text/html"
+    }
+  ]
+}

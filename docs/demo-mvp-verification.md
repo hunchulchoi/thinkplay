@@ -19,3 +19,6 @@
 - COGDEV-20(UX02): 보드 확대·64px 버튼·아기자기한 놀이 디자인. 글꼴 로딩 뒤 셀 크기와 터치 선택/회전/배치/회수 검증. 5조각 가로 버튼 겹침 회귀를 수정했다. 57개 unit, Chrome E2E 14개, lint/build 통과. [측정값·화면](./ux-touch-design.md)
 - COGDEV-21(UX03): 터치 효과음·자동 정답 폭죽. 67 unit,Chrome/WebKit 각각18 E2E 및 비영 오디오 신호 확인. stale resume 실패 경합 수정, 음소거 저장·백그라운드 복귀·자동 성공/수동 힌트 검증. [상세](./ux-sound-celebration.md)
 - COGDEV-22(UX04): 토끼 SVG/PNG/ICO와 Apple touch icon 추가. Chrome/WebKit에서 head 링크·정적 이미지 응답·디코딩 크기 확인, lint/build 통과. [파비콘](./favicon.md)
+
+## Plane 상태 대조 (v0.4.1)
+전체29개 중18Done/3In Progress/7Todo/1Cancelled. D16배포·게이트와D18문서·인도는부분진행으로갱신. 새버그6개 재현및우선순위/모듈연결,절전대기1개는사용자정상확인후Cancelled유지. [상세](./plane-status-audit.md) · [공개URL관찰](./plane-status-audit-evidence.json). 실기기QA와시연영상은미완료다.

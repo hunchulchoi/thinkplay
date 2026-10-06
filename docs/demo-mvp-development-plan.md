@@ -121,3 +121,6 @@ PZ02의 회전 대상이 한 칸짜리라 외형 변화가 보이지 않던 점�
 
 ## UX03 효과음·자동 완성 축하 (COGDEV-21)
 사용자 터치에서 Web Audio를 활성화하고 조작/축하 효과음을 제공한다. 정답 배치·회전은 자동 축하, 미완성/오답은 수동 확인으로 안내한다. 음소거 저장·백그라운드 정지·다음 터치 재개·reduced-motion 대응. 67 unit,Chrome 18/WebKit 18 E2E,lint/build 통과. [상세·화면](./ux-sound-celebration.md). iPad 실기기 음향 QA는 D15에 남아 있다.
+
+## Plane 상태 갱신 (2026-10-06)
+현재29개:18Done,3In Progress,7Todo,1Cancelled. D16은배포되었으나출시게이트가남고,D18은기존실행/배포/데이터문서가있으나통합인도가이드는미완료다. 새결함은COGDEV-23/25를우선처리하고26~29를후속검수한다. 24절전대기는정상동작확인후Cancelled상태를유지했다. [상태·남은기준](./plane-status-audit.md).

@@ -32,154 +32,261 @@
       "identifier": "COGDEV-1",
       "name": "[데모 D01] 자체 데모 규칙과 화면 흐름 확정",
       "module": "M01",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D02": {
       "id": "ce9b09fd-72eb-460d-9293-595442737637",
       "identifier": "COGDEV-2",
       "name": "[데모 D02] 태블릿 입력·렌더링 기술 스파이크",
       "module": "M01",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D03": {
       "id": "0b4819b5-d31c-4d3e-88d1-44bc44343b6f",
       "identifier": "COGDEV-3",
       "name": "[데모 D03] 문제 JSON·세션·판정 인터페이스 정의",
       "module": "M01",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D04": {
       "id": "35e35bd7-f838-4db7-b701-e5d2892862b6",
       "identifier": "COGDEV-4",
       "name": "[데모 D04] 보드·도안·트레이 렌더링 구현",
       "module": "M02",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D05": {
       "id": "0ce72e1f-9deb-43de-98f7-908b951915e8",
       "identifier": "COGDEV-5",
       "name": "[데모 D05] 드래그·스냅·불법 배치 복구 구현",
       "module": "M02",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D06": {
       "id": "6f03ae0b-b44a-4ac0-a7ff-7ee59c863da3",
       "identifier": "COGDEV-6",
       "name": "[데모 D06] 90도 회전·재배치·트레이 회수 구현",
       "module": "M02",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D07": {
       "id": "0bf06ab8-16ca-4593-b62a-f092814a59b6",
       "identifier": "COGDEV-7",
       "name": "[데모 D07] 포인터 취소·멀티터치·화면 변경 처리",
       "module": "M02",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D08": {
       "id": "8cca3483-e2d5-41e6-bb68-9d492afe92d1",
       "identifier": "COGDEV-8",
       "name": "[데모 D08] 연결 기반 정답 판정 엔진 구현",
       "module": "M03",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D09": {
       "id": "f8c4af3a-c901-4c89-8a43-85426c8aefd5",
       "identifier": "COGDEV-9",
       "name": "[데모 D09] 문제 로더·데이터 검증·오류 복구",
       "module": "M03",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D10": {
       "id": "5278f41a-53c4-4235-8df1-fbf948049d92",
       "identifier": "COGDEV-10",
       "name": "[데모 D10] 자체 샘플 문제 3개 제작·해답 검수",
       "module": "M03",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D11": {
       "id": "aa45c2f3-0fa6-4cd5-8270-b5145fd47b36",
       "identifier": "COGDEV-11",
       "name": "[데모 D11] 문제 선택·완성 확인·다시 하기·다음 구현",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D12": {
       "id": "19e80483-6259-45ef-8fe6-1eb9c1fc0ec6",
       "identifier": "COGDEV-12",
       "name": "[데모 D12] 양방향 반응형·큰 조작 버튼 적용",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D13": {
       "id": "8a1caac7-8d70-46b0-a1b7-9b8aaa8652c5",
       "identifier": "COGDEV-13",
       "name": "[데모 D13] 조작 안내·비처벌 피드백·축하 연출",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "medium"
     },
     "D14": {
       "id": "0e456f7c-2667-443b-9f07-bbc69f44c18a",
       "identifier": "COGDEV-14",
       "name": "[데모 D14] 규칙 엔진·콘텐츠·핵심 흐름 자동 검증",
       "module": "M05",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "D15": {
       "id": "5beb1cb7-6674-4b8d-8948-731aaa653772",
       "identifier": "COGDEV-15",
       "name": "[데모 D15] iPad·Android 실기기 조작·성능 QA",
       "module": "M05",
-      "linked": true
+      "linked": true,
+      "state": "In Progress",
+      "priority": "high"
     },
     "D16": {
       "id": "e87ced1a-5abf-4c18-8e57-c5ed1794141b",
       "identifier": "COGDEV-16",
       "name": "[데모 D16] HTTPS 데모 배포·출시 게이트 확인",
       "module": "M05",
-      "linked": true
+      "linked": true,
+      "state": "In Progress",
+      "priority": "high"
     },
     "D17": {
       "id": "501cdcf4-9736-42b7-83b8-f307058a0d9f",
       "identifier": "COGDEV-17",
       "name": "[데모 D17] 3분 시연 영상·지원 기술 제안 작성",
       "module": "M06",
-      "linked": true
+      "linked": true,
+      "state": "Todo",
+      "priority": "high"
     },
     "D18": {
       "id": "f96dedbe-38d3-427a-b61f-ed65b7ed0450",
       "identifier": "COGDEV-18",
       "name": "[데모 D18] 실행·배포·콘텐츠 추가 및 인도 가이드",
       "module": "M06",
-      "linked": true
+      "linked": true,
+      "state": "In Progress",
+      "priority": "high"
     },
     "UX01": {
       "id": "de737615-624e-42e9-a5e2-e114813fb146",
       "identifier": "COGDEV-19",
       "name": "[데모 UX01] 보이는 연결 경로와 선택 기반 퍼즐 조작 개선",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "UX02": {
       "id": "8373633d-0136-4be4-8192-19eaf2a6d4ab",
       "identifier": "COGDEV-20",
       "name": "[데모 UX02] 큰 터치 보드와 아기자기한 놀이 디자인",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "UX03": {
       "id": "65df81a2-3242-48ee-b220-be864af94f66",
       "identifier": "COGDEV-21",
-      "name": "[데모 UX03] iPad 웹 터치 효과음과 소리 설정",
+      "name": "[데모 UX03] iPad 웹 효과음·자동 정답 축하",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "high"
     },
     "UX04": {
       "id": "dc38b1ed-9b2a-4e97-9c2e-97c10d73f47f",
       "identifier": "COGDEV-22",
       "name": "[데모 UX04] 토끼 브랜드 파비콘 추가",
       "module": "M04",
-      "linked": true
+      "linked": true,
+      "state": "Done",
+      "priority": "medium"
+    },
+    "BUG07": {
+      "id": "1fccb301-4192-4ec2-ad98-a516c5a1418a",
+      "identifier": "COGDEV-29",
+      "name": "[버그] 없는 주소와 /robots.txt가 200 + 앱 HTML로 응답됨",
+      "module": "M05",
+      "linked": true,
+      "state": "Todo",
+      "priority": "low"
+    },
+    "BUG06": {
+      "id": "07ef4943-7089-476e-bed0-e9bba1b7eb19",
+      "identifier": "COGDEV-28",
+      "name": "[버그] 상단 '자체 제작 데모' 고지 배지와 푸터 글자가 11px로 너무 작음",
+      "module": "M04",
+      "linked": true,
+      "state": "Todo",
+      "priority": "medium"
+    },
+    "BUG05": {
+      "id": "73b97e14-7775-484a-8e52-3a4cbe6aea75",
+      "identifier": "COGDEV-27",
+      "name": "[버그] 가로 화면에서 정답 폭죽이 보드가 아닌 화면 중앙(트레이 쪽)에서 터짐",
+      "module": "M04",
+      "linked": true,
+      "state": "Todo",
+      "priority": "medium"
+    },
+    "BUG04": {
+      "id": "c4cbab0d-40c3-4fac-b81e-d69d72476591",
+      "identifier": "COGDEV-26",
+      "name": "[버그] 모든 조각을 놓은 뒤 빈 트레이의 'N번 ✓' 라벨 위치가 흩어짐",
+      "module": "M04",
+      "linked": true,
+      "state": "Todo",
+      "priority": "low"
+    },
+    "BUG03": {
+      "id": "7304a396-5df7-44ae-8b73-501422cd7dcd",
+      "identifier": "COGDEV-25",
+      "name": "[버그] '다시 하기'·'← 목록'이 확인 없이 바로 초기화·이동됨",
+      "module": "M04",
+      "linked": true,
+      "state": "Todo",
+      "priority": "high"
+    },
+    "BUG02": {
+      "id": "815d4aa7-e35a-468b-b5d3-143c132cd4dc",
+      "identifier": "COGDEV-24",
+      "name": "[버그] 첫 접속 시 앱 대신 호스팅 절전 해제 대기 화면이 표시됨",
+      "module": "M05",
+      "linked": true,
+      "state": "Cancelled",
+      "priority": "medium"
+    },
+    "BUG01": {
+      "id": "97e603b0-c3c4-494c-82e5-5382a951ff82",
+      "identifier": "COGDEV-23",
+      "name": "[버그] '놀이 방법' 안내 카드가 화면 밖에 열려 눌러도 변화가 없어 보임",
+      "module": "M04",
+      "linked": true,
+      "state": "Todo",
+      "priority": "high"
     }
   },
   "pages": {
@@ -222,7 +329,12 @@
     "ux04": {
       "id": "0cbc33cf-246c-4a27-8b78-f29015834632",
       "name": "UX04 토끼 브랜드 파비콘"
+    },
+    "status_audit": {
+      "id": "05c2dea3-2c5c-4b3c-8cbd-88fab7cfa5e1",
+      "name": "2026-10-06 이슈 상태·배포·버그 대조"
     }
   },
-  "project_url": "https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b"
+  "project_url": "https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b",
+  "last_synced_on": "2026-10-06"
 }

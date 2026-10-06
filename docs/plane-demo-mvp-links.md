@@ -51,3 +51,5 @@
 
 - [COGDEV-22 · 파비콘](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/issues/dc38b1ed-9b2a-4e97-9c2e-97c10d73f47f/)
 - [UX04 파비콘 문서](https://plane.devfor.link/zodiac/pages/0cbc33cf-246c-4a27-8b78-f29015834632/)
+
+- [2026-10-06 이슈 상태·배포·버그 대조](https://plane.devfor.link/zodiac/pages/05c2dea3-2c5c-4b3c-8cbd-88fab7cfa5e1/)
