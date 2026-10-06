@@ -32,5 +32,6 @@ npm run test:e2e
 - [자체 문제 PZ01~PZ03](docs/sample-problems.md)
 - [Plane 이슈·페이지 링크](docs/plane-demo-mvp-links.md)
 - [UX01 조작·피드백 개선](docs/ux-improvements.md)
+- [UX02 큰 터치 보드·놀이 디자인](docs/ux-touch-design.md)
 
 실제 iPad/Android 태블릿 검증은 아직 완료되지 않았습니다. 수행 전 Safari/Chrome 호환성을 보장하지 않습니다.

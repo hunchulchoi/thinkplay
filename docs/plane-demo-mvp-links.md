@@ -42,3 +42,6 @@
 - [ThinkPlay 지원용 데모 MVP 개발 계획](https://plane.devfor.link/zodiac/pages/1c971a65-a27a-4234-a748-9f85aeff4bcd/)
 
 - COGDEV-19 UX01 조작·피드백 개선 · Issue ID: de737615-624e-42e9-a5e2-e114813fb146 · Page ID: fbafdf25-b0f6-4873-ac29-b61e13d649c0
+
+- [COGDEV-20 · 큰 터치 보드·놀이 디자인](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/issues/8373633d-0136-4be4-8192-19eaf2a6d4ab/)
+- [UX02 변경 내용·화면](https://plane.devfor.link/zodiac/pages/0783f24a-301a-41ff-a0c3-08b5e36a0523/)

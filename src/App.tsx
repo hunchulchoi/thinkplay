@@ -3,6 +3,7 @@ import pz01Url from './content/problems/pz01.json?url';
 import pz02Url from './content/problems/pz02.json?url';
 import pz03Url from './content/problems/pz03.json?url';
 import { Board } from './Board';
+import { TrailBuddy } from './TrailBuddy';
 import { loadProblem, ProblemLoadError } from './domain/loadProblem';
 import { advanceAfterSuccess, assessSession, createPuzzleSession, resetPuzzleSession, setSessionPlacement } from './domain/gameSession';
 import { evaluateSolution } from './domain/rules';
@@ -23,7 +24,7 @@ function App() {
   const [loadingIndex, setLoadingIndex] = useState<number | null>(null);
   const [loadMessage, setLoadMessage] = useState('');
   const [resetKey, setResetKey] = useState(0);
-  const [showHint, setShowHint] = useState(true);
+  const [showHint, setShowHint] = useState(false);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [answerHint, setAnswerHint] = useState('');
   const requestId = useRef(0);
@@ -41,7 +42,7 @@ function App() {
       setProblemIndex(index);
       setSession(createPuzzleSession(next.id));
       setResetKey((key) => key + 1);
-      setShowHint(true);
+      setShowHint(false);
     } catch (error) {
       if (request !== requestId.current) return;
       setProblem(null);
@@ -97,14 +98,14 @@ function App() {
   return <main className={`demo-shell ${isPuzzle ? 'playing' : ''}`}>
     <div className="demo-banner"><span className="banner-mark" aria-hidden="true">✦</span>자체 제작 데모 · 실제 교구 규칙 반영 전</div>
     <header>
-      <span className="eyebrow">THINKPLAY</span>
+      <span className="brand-wordmark"><TrailBuddy />THINKPLAY<span className="brand-spark" aria-hidden="true">✦</span></span>
       <h1>{isPuzzle ? '작은 조각, 이어지는 길' : '손끝으로 길을 만들어 봐요'}</h1>
       {!isPuzzle && <p>조각 위 흰 선을 이어 시작에서 끝까지 연결해요.</p>}
     </header>
     {loadingIndex !== null && <p className="loading-status" role="status">{catalog[loadingIndex]?.title} 퍼즐을 준비하고 있어요…</p>}
 
     {session.screen === 'welcome' && <section className="welcome-card">
-      <div className="welcome-art" aria-hidden="true"><span>●</span><i/><b>◎</b></div>
+      <div className="welcome-art" aria-hidden="true"><span className="art-flower">✿</span><TrailBuddy className="welcome-buddy"/><div className="toy-path"><i/><i/><i/><b>✦</b></div><span className="art-spark">✦</span></div>
       <span className="eyebrow">만져 보고, 바꿔 보고, 이어 보고</span>
       <h2>작은 조각으로 나만의 길을</h2>
       <p>조각을 고르고, 빈칸을 눌러 보세요.<br/>흰 선이 이어지면 길이 완성돼요.</p>
@@ -130,7 +131,7 @@ function App() {
         <span className="progress-pill">{placedCount} / {problem.pieces.length} 조각</span>
       </div>
       <div className="puzzle-layout">
-        <aside className="prompt-card"><span className="card-icon" aria-hidden="true">↝</span><h2>이번에 만들 길</h2><p>{problem.instruction}</p><div className="goal-note">조각 위 <strong>흰 선</strong>을 이어<br/>{' '}시작에서 끝까지 연결해요.</div>{problem.checkpoints.length > 0 && <p className="checkpoint-note">✦ 별이 있는 칸도 지나가요.</p>}<button className="help-toggle" type="button" onClick={() => setShowHint((show) => !show)} aria-expanded={showHint} aria-controls="puzzle-help">{showHint ? '조작 안내 닫기' : '조작 안내 보기'} <span aria-hidden="true">?</span></button></aside>
+        <aside className="prompt-card"><span className="card-icon" aria-hidden="true">↝</span><div className="goal-copy"><h2>이번에 만들 길</h2><p>{problem.instruction}</p>{problem.checkpoints.length > 0 && <p className="checkpoint-note">✦ 별이 있는 칸도 지나가요.</p>}</div><button className="help-toggle" type="button" onClick={() => setShowHint((show) => !show)} aria-expanded={showHint} aria-controls="puzzle-help">{showHint ? '안내 닫기' : '놀이 방법'} <span aria-hidden="true">?</span></button></aside>
         <div className="play-workspace">
           <Board key={`${problem.id}-${resetKey}`} renderer="svg" problem={problem} placements={session.placements} onPlacementChange={changePlacement} />
           <div className={`answer-panel ${session.assessment}`}>

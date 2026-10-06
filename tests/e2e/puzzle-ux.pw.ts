@@ -5,6 +5,7 @@ async function openPuzzle(page: Page, title: string) {
   await page.getByRole('button', { name: '퍼즐 시작하기' }).click();
   await page.getByRole('button', { name: new RegExp(title) }).click();
   await expect(page.getByRole('group', { name: '퍼즐 보드와 조각 트레이' })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
 }
 
 test('fixed pieces show paths and solve through selection and board taps', async ({ page }) => {
@@ -202,4 +203,49 @@ test('returning home during puzzle loading ignores the late response', async ({ 
   await response;
   await expect(page.getByRole('button', { name: '퍼즐 시작하기' })).toBeVisible();
   await expect(page.getByRole('group', { name: '퍼즐 보드와 조각 트레이' })).toHaveCount(0);
+});
+
+test('large touch targets support finger selection, rotation and placement in all layouts', async ({ browser }) => {
+  for (const [width, height] of [[390, 844], [768, 1024], [1024, 768]]) {
+    const context = await browser.newContext({ hasTouch: true, viewport: { width, height } });
+    const page = await context.newPage();
+    await openPuzzle(page, '조각을 돌려요');
+    const cell = await page.getByRole('button', { name: '3행 1열에 놓기', exact: true }).boundingBox();
+    expect(cell!.width).toBeGreaterThanOrEqual(width < 700 ? 60 : 72);
+    const choose = page.getByRole('button', { name: '조각 1 선택' });
+    const choice = await choose.boundingBox();
+    expect(choice!.height).toBeGreaterThanOrEqual(60);
+    await choose.tap();
+    const rotate = page.getByRole('button', { name: '선택한 조각 회전' });
+    expect((await rotate.boundingBox())!.height).toBeGreaterThanOrEqual(60);
+    await rotate.tap();
+    await page.getByRole('button', { name: '3행 1열에 놓기', exact: true }).tap();
+    await expect(page.getByText('1 / 3 조각')).toBeVisible();
+    await page.getByRole('button', { name: '선택한 조각 트레이로' }).tap();
+    await expect(page.getByText('0 / 3 조각')).toBeVisible();
+    expect((await page.getByRole('button', { name: '완성 확인' }).boundingBox())!.height).toBeGreaterThanOrEqual(60);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await context.close();
+  }
+});
+
+test('five-piece content keeps wrapped touch controls inside the landscape board', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.route('**/pz01.json', async (route) => {
+    const response = await route.fetch();
+    const problem = await response.json();
+    problem.pieces = Array.from({ length: 5 }, (_, index) => ({ ...problem.pieces[index % 3], instanceId: `piece-${index}`, shapeId: `piece-${index}` }));
+    problem.start.col = 0;
+    problem.end.col = 4;
+    problem.referenceSolutions = [problem.pieces.map((piece: { instanceId: string }, col: number) => ({ instanceId: piece.instanceId, row: 2, col, rotation: 0 }))];
+    await route.fulfill({ json: problem });
+  });
+  await openPuzzle(page, '길을 이어요');
+  await page.getByRole('button', { name: '조각 1 선택' }).click();
+  const controls = await page.locator('.board-controls').boundingBox();
+  const surface = await page.locator('.board-surface').boundingBox();
+  expect(controls!.y + controls!.height).toBeLessThanOrEqual(surface!.y + surface!.height);
+  await page.getByRole('button', { name: '3행 1열에 놓기', exact: true }).click();
+  await page.getByRole('button', { name: '선택한 조각 트레이로' }).click();
+  await expect(page.getByText('0 / 5 조각')).toBeVisible();
 });

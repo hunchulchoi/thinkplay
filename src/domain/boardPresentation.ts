@@ -2,7 +2,7 @@ import type { Point } from '../input/dragSession';
 import type { Direction, PieceDefinition, ProblemDefinition, QuarterTurn } from './problem';
 import { rotateDirection, rotatePieceCells } from './rotation';
 
-export const BOARD_GRID = { left: 60, top: 40, cell: 60, size: 5 };
+export const BOARD_GRID = { left: 16, top: 40, cell: 60, size: 5 };
 
 export function displayCells(piece: PieceDefinition, rotation: QuarterTurn) {
   const turns = (rotation / 90) as 0 | 1 | 2 | 3;
@@ -25,12 +25,39 @@ export function gridCellAt(point: Point) {
 }
 
 export function boardLayout(problem: ProblemDefinition, wide = false) {
-  const maxSpan = Math.max(...problem.pieces.flatMap((piece) => piece.allowedRotations.flatMap((rotation) => displayCells(piece, rotation).flatMap((cell) => [cell.row + 1, cell.col + 1]))));
-  const columns = Math.max(1, Math.min(3, Math.floor(396 / (maxSpan * BOARD_GRID.cell + 12))));
-  const slotHeight = maxSpan * BOARD_GRID.cell + 40;
-  const height = Math.ceil(problem.pieces.length / columns) * slotHeight;
-  const tray = { left: wide ? 420 : 12, top: wide ? 40 + Math.max(0, (300 - height) / 2) : 380, width: 396, height };
-  return { width: wide ? 840 : 420, height: Math.max(340, tray.top + tray.height) + 12, tray, columns, slotWidth: tray.width / columns, slotHeight };
+  const tray = { left: wide ? 344 : 8, top: wide ? 40 : 380, width: wide ? 396 : 316, height: 0 };
+  const sizes = problem.pieces.map((piece) => {
+    const cells = piece.allowedRotations.flatMap((rotation) => displayCells(piece, rotation));
+    return { width: (Math.max(...cells.map((cell) => cell.col)) + 1) * 60 + 16, height: (Math.max(...cells.map((cell) => cell.row)) + 1) * 60 + 40 };
+  });
+  const slots: Array<{ left: number; top: number; width: number; height: number }> = [];
+  let row: number[] = [];
+  let rowWidth = 0;
+  let rowHeight = 0;
+  let top = tray.top;
+  const finishRow = () => {
+    let left = tray.left + (tray.width - rowWidth) / 2;
+    for (const index of row) {
+      slots[index] = { left, top, width: sizes[index]!.width, height: rowHeight };
+      left += sizes[index]!.width + 6;
+    }
+    top += rowHeight;
+    row = [];
+    rowWidth = 0;
+    rowHeight = 0;
+  };
+  for (const [index, size] of sizes.entries()) {
+    if (row.length > 0 && rowWidth + 6 + size.width > tray.width) finishRow();
+    rowWidth += (row.length > 0 ? 6 : 0) + size.width;
+    rowHeight = Math.max(rowHeight, size.height);
+    row.push(index);
+  }
+  if (row.length > 0) finishRow();
+  tray.height = top - tray.top;
+  // Landscape buttons fit three per row at the minimum supported wide viewport.
+  // Reserve another row when content adds more pieces so controls stay in the surface.
+  const controlsHeight = wide ? 120 + 72 * (Math.ceil(problem.pieces.length / 3) - 1) : 0;
+  return { width: wide ? 756 : 332, height: Math.max(340, top + controlsHeight) + 12, tray, slots };
 }
 
 export function trayPosition(problem: ProblemDefinition, index: number, rotation: QuarterTurn, wide = false): Point {
@@ -38,9 +65,10 @@ export function trayPosition(problem: ProblemDefinition, index: number, rotation
   const cells = displayCells(problem.pieces[index]!, rotation);
   const width = (Math.max(...cells.map((cell) => cell.col)) + 1) * BOARD_GRID.cell;
   const height = (Math.max(...cells.map((cell) => cell.row)) + 1) * BOARD_GRID.cell;
+  const slot = layout.slots[index]!;
   return {
-    x: layout.tray.left + (index % layout.columns) * layout.slotWidth + (layout.slotWidth - width) / 2,
-    y: layout.tray.top + Math.floor(index / layout.columns) * layout.slotHeight + 28 + (layout.slotHeight - 40 - height) / 2,
+    x: slot.left + (slot.width - width) / 2,
+    y: slot.top + 28 + (slot.height - 40 - height) / 2,
   };
 }
 
