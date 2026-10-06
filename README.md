@@ -18,6 +18,8 @@ npm test
 npm run lint
 npm run build
 npm run test:e2e
+# Docker 실행 후 운영 nginx 응답 확인 (dist 빌드 필요)
+node --test tests/http-routing.node.mjs
 ```
 
 브라우저 테스트는 설치된 Google Chrome을 기본으로 사용합니다. 별도 Chromium을 쓰려면 `npx playwright install chromium` 후 `PLAYWRIGHT_CHANNEL=chromium npm run test:e2e`를 실행합니다. 문제 완료 흐름, 선택/키보드/드래그, 취소·리사이즈, 회전 복구, 늦은 로딩 응답과 화면별 조각 잘림을 확인합니다.
@@ -36,5 +38,7 @@ Safari 엔진 오디오 검증: `npx playwright install webkit` 후 `PLAYWRIGHT_
 - [UX01 조작·피드백 개선](docs/ux-improvements.md)
 - [UX02 큰 터치 보드·놀이 디자인](docs/ux-touch-design.md)
 - [UX03 터치 효과음·자동 완성 축하](docs/ux-sound-celebration.md)
+- [Plane 버그 6개 수정·검증](docs/issue-fixes.md)
+- [운영 HTTP 응답·404 검증](docs/http-routing-fix.md)
 
 실제 iPad/Android 태블릿 검증은 아직 완료되지 않았습니다. 수행 전 Safari/Chrome 호환성을 보장하지 않습니다.

@@ -50,6 +50,7 @@ test('restart also clears rotation in the tray before any piece is placed', asyn
   await page.getByRole('button', { name: '조각 1 선택' }).click();
   await page.getByRole('button', { name: '선택한 조각 회전' }).click();
   await page.getByRole('button', { name: '다시 하기' }).click();
+  await page.getByRole('button', { name: '처음부터 풀기' }).click();
   await expect(page.locator('[data-piece="turn"] .piece-road').first()).toHaveAttribute('data-ports', 'N S');
 });
 

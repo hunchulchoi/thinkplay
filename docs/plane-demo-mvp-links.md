@@ -53,3 +53,5 @@
 - [UX04 파비콘 문서](https://plane.devfor.link/zodiac/pages/0cbc33cf-246c-4a27-8b78-f29015834632/)
 
 - [2026-10-06 이슈 상태·배포·버그 대조](https://plane.devfor.link/zodiac/pages/05c2dea3-2c5c-4b3c-8cbd-88fab7cfa5e1/)
+
+- [v0.4.2 Plane 버그 6개 수정·검증](https://plane.devfor.link/zodiac/pages/61e8cbd7-d535-45ff-b456-c0f7f96eb806/)

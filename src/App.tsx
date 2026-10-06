@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import pz01Url from './content/problems/pz01.json?url';
 import pz02Url from './content/problems/pz02.json?url';
 import pz03Url from './content/problems/pz03.json?url';
 import { Board } from './Board';
+import { ProgressDialog } from './ProgressDialog';
 import { TrailBuddy } from './TrailBuddy';
 import { useSoundEffects } from './audio/useSoundEffects';
 import { loadProblem, ProblemLoadError } from './domain/loadProblem';
@@ -29,6 +30,8 @@ function App() {
   const [showHint, setShowHint] = useState(false);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [answerHint, setAnswerHint] = useState('');
+  const [hasTrayProgress, setHasTrayProgress] = useState(false);
+  const [pendingAction, setPendingAction] = useState<'restart' | 'list' | null>(null);
   const requestId = useRef(0);
   const isPuzzle = session.screen === 'puzzle';
   const placedCount = Object.keys(session.placements).length;
@@ -46,6 +49,7 @@ function App() {
       setSession(createPuzzleSession(next.id));
       setResetKey((key) => key + 1);
       setShowHint(false);
+      setHasTrayProgress(false);
     } catch (error) {
       if (request !== requestId.current) return;
       setProblem(null);
@@ -71,6 +75,22 @@ function App() {
     setLoadMessage('');
     setSession(emptySession());
   };
+  const requestList = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.focus({ preventScroll: true });
+    if (isPuzzle && session.assessment !== 'correct' && (placedCount > 0 || hasTrayProgress)) setPendingAction('list');
+    else openList();
+  };
+  const requestRestart = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.focus({ preventScroll: true });
+    if (placedCount > 0 || hasTrayProgress) setPendingAction('restart');
+    else restart();
+  };
+  const confirmAction = () => {
+    const action = pendingAction;
+    setPendingAction(null);
+    if (action === 'restart') restart();
+    else if (action === 'list') openList();
+  };
   const checkAnswer = () => {
     if (!problem) return;
     const result = evaluateSolution(problem, Object.values(session.placements));
@@ -92,6 +112,7 @@ function App() {
     void sound.play('reset');
     setSession((current) => resetPuzzleSession(current, problem.id));
     setResetKey((key) => key + 1);
+    setHasTrayProgress(false);
   };
   const nextProblem = () => {
     if (session.assessment !== 'correct' || loadingIndex !== null) return;
@@ -102,6 +123,11 @@ function App() {
   };
   const changePlacement = (id: string, placement: Placement | null) => {
     if (!problem) return false;
+    // Editing the current board means staying here, even if the next puzzle is loading.
+    if (loadingIndex !== null) {
+      requestId.current++;
+      setLoadingIndex(null);
+    }
     const next = placeWithAutoCheck(session, problem, id, placement);
     setSession(next);
     const correct = next.assessment === 'correct';
@@ -144,24 +170,25 @@ function App() {
 
     {isPuzzle && problem && <section className="puzzle-section" aria-busy={loadingIndex !== null}>
       <div className="puzzle-topbar">
-        <button className="back-button" onClick={openList} aria-label="문제 목록으로">← <span>목록</span></button>
+        <button className="back-button" onClick={requestList} aria-label="문제 목록으로">← <span>목록</span></button>
         <div className="puzzle-title"><span>퍼즐 {problemIndex + 1} / 3</span><strong>{problem.title}</strong></div>
         <span className="progress-pill">{placedCount} / {problem.pieces.length} 조각</span>
       </div>
       <div className="puzzle-layout">
         <aside className="prompt-card"><span className="card-icon" aria-hidden="true">↝</span><div className="goal-copy"><h2>이번에 만들 길</h2><p>{problem.instruction}</p>{problem.checkpoints.length > 0 && <p className="checkpoint-note">✦ 별이 있는 칸도 지나가요.</p>}</div><div className="prompt-actions">{soundToggle}<button className="help-toggle" type="button" onClick={() => setShowHint((show) => !show)} aria-expanded={showHint} aria-controls="puzzle-help">{showHint ? '안내 닫기' : '놀이 방법'} <span aria-hidden="true">?</span></button></div></aside>
+        {showHint && <aside className="hint-card" id="puzzle-help"><span className="eyebrow">이렇게 해보세요</span><ol className="instruction-steps"><li><b>1</b><span><strong>조각 고르기</strong>아래 번호나 조각을 눌러요.</span></li><li><b>2</b><span><strong>빈칸에 놓기</strong>빈칸을 누르거나 조각을 끌어요.</span></li>{problem.pieces.some((piece) => piece.allowedRotations.length > 1) && <li><b>↻</b><span><strong>방향 바꾸기</strong>긴 조각을 고르고 돌려 보세요.</span></li>}<li><b>✓</b><span><strong>길 완성하기</strong>길이 이어지면 폭죽이 터져요.</span></li></ol><p className="retry-note">여러 번 바꿔도 괜찮아요.<br/>막히면 완성 확인을 눌러 보세요.</p></aside>}
         <div className="play-workspace">
-          <Board key={`${problem.id}-${resetKey}`} renderer="svg" problem={problem} placements={session.placements} onPlacementChange={changePlacement} onSound={sound.play} celebrating={session.assessment === 'correct'} />
+          <Board key={`${problem.id}-${resetKey}`} renderer="svg" problem={problem} placements={session.placements} onPlacementChange={changePlacement} onSound={sound.play} celebrating={session.assessment === 'correct'} onTrayProgressChange={setHasTrayProgress} />
           <div className={`answer-panel ${session.assessment}`}>
             <div className="answer-message" role="status">{session.assessment === 'incomplete' ? `조각 ${problem.pieces.length - placedCount}개를 더 놓아 보세요. 모든 빈칸을 채울 필요는 없어요.` : session.assessment === 'incorrect' ? answerHint : session.assessment === 'correct' ? <span className="success-message"><span aria-hidden="true">✦</span> 길을 완성했어요!</span> : placedCount === problem.pieces.length ? '모든 조각을 놓았어요. 길이 이어지는지 확인해 볼까요?' : '흰 선이 서로 이어지도록 놓아 보세요.'}</div>
-            <div className="answer-actions"><button className="secondary-button" onClick={restart} disabled={loadingIndex !== null}>↺ 다시 하기</button>{session.assessment === 'correct' ? <button className="next-button" onClick={nextProblem} disabled={loadingIndex !== null}>{loadingIndex !== null ? '준비 중…' : problemIndex === catalog.length - 1 ? completedIds.length === catalog.length ? '모두 풀었어요' : '다른 퍼즐 고르기' : '다음 퍼즐'} <span aria-hidden="true">→</span></button> : <button className="primary-button" onClick={checkAnswer} disabled={loadingIndex !== null}>완성 확인 <span aria-hidden="true">✓</span></button>}</div>
+            <div className="answer-actions"><button className="secondary-button" onClick={requestRestart} disabled={loadingIndex !== null}>↺ 다시 하기</button>{session.assessment === 'correct' ? <button className="next-button" onClick={nextProblem} disabled={loadingIndex !== null}>{loadingIndex !== null ? '준비 중…' : problemIndex === catalog.length - 1 ? completedIds.length === catalog.length ? '모두 풀었어요' : '다른 퍼즐 고르기' : '다음 퍼즐'} <span aria-hidden="true">→</span></button> : <button className="primary-button" onClick={checkAnswer} disabled={loadingIndex !== null}>완성 확인 <span aria-hidden="true">✓</span></button>}</div>
           </div>
         </div>
-        {showHint && <aside className="hint-card" id="puzzle-help"><span className="eyebrow">이렇게 해보세요</span><ol className="instruction-steps"><li><b>1</b><span><strong>조각 고르기</strong>아래 번호나 조각을 눌러요.</span></li><li><b>2</b><span><strong>빈칸에 놓기</strong>빈칸을 누르거나 조각을 끌어요.</span></li>{problem.pieces.some((piece) => piece.allowedRotations.length > 1) && <li><b>↻</b><span><strong>방향 바꾸기</strong>긴 조각을 고르고 돌려 보세요.</span></li>}<li><b>✓</b><span><strong>길 완성하기</strong>길이 이어지면 폭죽이 터져요.</span></li></ol><p className="retry-note">여러 번 바꿔도 괜찮아요.<br/>막히면 완성 확인을 눌러 보세요.</p></aside>}
       </div>
     </section>}
 
     {session.screen === 'complete' && <section className="complete-card"><span className="complete-star" aria-hidden="true">✦</span><span className="eyebrow">오늘의 길 만들기 완료</span><h2>세 가지 퍼즐을 모두 풀었어요!</h2><p>조각을 움직이고 돌려 서로 다른 길을 찾았어요.</p><button className="primary-button" onClick={openList}>퍼즐 목록으로 <span aria-hidden="true">→</span></button></section>}
+    {pendingAction && <ProgressDialog action={pendingAction} onCancel={() => setPendingAction(null)} onConfirm={confirmAction} />}
     <footer><span>직접 만든 5×5 길 연결 퍼즐</span><span>눌러서 놓기 · 끌어서 놓기</span></footer>
   </main>;
 }

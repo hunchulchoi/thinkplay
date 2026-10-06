@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
-export function Celebration() {
-  return <div className="celebration" aria-hidden="true" data-testid="celebration">
+export function Celebration({ style }: { style: CSSProperties }) {
+  return <div className="celebration" style={style} aria-hidden="true" data-testid="celebration">
     {Array.from({ length: 24 }, (_, index) => <i key={index} style={{
       '--dx': `${Math.cos(index * Math.PI / 12) * (90 + index % 4 * 22)}px`,
       '--dy': `${Math.sin(index * Math.PI / 12) * 130 - 60}px`,

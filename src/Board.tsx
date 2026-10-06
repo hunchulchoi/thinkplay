@@ -16,6 +16,7 @@ type Props = {
   onPlacementChange: (instanceId: string, placement: Placement | null) => boolean;
   onSound: (effect: SoundEffect) => Promise<void>;
   celebrating: boolean;
+  onTrayProgressChange: (hasProgress: boolean) => void;
 };
 
 function pieceCells(problem: ProblemDefinition, id: string, rotation: QuarterTurn) {
@@ -78,7 +79,7 @@ function drawScene(root: import('pixi.js').Container, pixi: typeof import('pixi.
   root.addChild(markers);
 }
 
-export function Board({ renderer, problem, placements, onPlacementChange, onSound, celebrating }: Props) {
+export function Board({ renderer, problem, placements, onPlacementChange, onSound, celebrating, onTrayProgressChange }: Props) {
   const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1000px) and (orientation: landscape)').matches);
   const layout = boardLayout(problem, wide);
   const [displayPreview, setDisplayPreview] = useState<Preview | null>(null);
@@ -97,6 +98,10 @@ export function Board({ renderer, problem, placements, onPlacementChange, onSoun
   const grabOffset = useRef<Point>({ x: 0, y: 0 });
   const pointerStart = useRef<Point>({ x: 0, y: 0 });
   const moved = useRef(false);
+
+  useEffect(() => {
+    onTrayProgressChange(problem.pieces.some((piece) => (trayTurns[piece.instanceId] ?? piece.initialRotation) !== piece.initialRotation));
+  }, [problem, trayTurns, onTrayProgressChange]);
 
   useEffect(() => { currentFrame.current = { problem, placements, trayTurns, selectedId, wide }; }, [problem, placements, trayTurns, selectedId, wide]);
   useEffect(() => {
@@ -259,8 +264,8 @@ export function Board({ renderer, problem, placements, onPlacementChange, onSoun
   return <div className={`board-frame ${wide ? 'wide' : ''}`}>
     <div className="board-legend"><span>시작 <b>●</b> → 끝 <b>◎</b></span>{problem.checkpoints.length > 0 && <span>✦ 별도 지나가요</span>}</div>
     <div className="board-surface">
-    {celebrating && <Celebration />}
     <div className={`board-stage ${renderer} ${isDragging ? 'dragging' : ''}`} style={renderer === 'pixi' ? { aspectRatio: `${layout.width}/${layout.height}` } : undefined} ref={host} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={(event) => finish(event, false)} onPointerCancel={(event) => finish(event, true)} onLostPointerCapture={(event) => finish(event, true)}>
+      {celebrating && <Celebration style={{ left: `${BOARD_GRID.left / layout.width * 100}%`, top: `${BOARD_GRID.top / layout.height * 100}%`, width: `${BOARD_GRID.cell * BOARD_GRID.size / layout.width * 100}%`, height: `${BOARD_GRID.cell * BOARD_GRID.size / layout.height * 100}%` }} />}
       {renderer === 'svg' && <svg viewBox={`0 0 ${layout.width} ${layout.height}`} role="group" aria-label="퍼즐 보드와 조각 트레이">
         <rect x="10" y="34" width="312" height="312" rx="18" fill="#e9e1f3" stroke="#dacbe7" strokeWidth="2" />
         <text x="26" y="24" className="board-sticker" pointerEvents="none">✿</text><text x={layout.width - 25} y="24" className="board-sticker" pointerEvents="none">✦</text>
@@ -270,7 +275,7 @@ export function Board({ renderer, problem, placements, onPlacementChange, onSoun
         })}
         <rect x={layout.tray.left} y={layout.tray.top} width={layout.tray.width} height={layout.tray.height} rx="22" fill="#fff0d7" stroke="#e7cfac" strokeWidth="1.5" strokeDasharray="5 4" />
         <text x={layout.tray.left + layout.tray.width / 2} y={layout.tray.top - 12} textAnchor="middle" className="tray-title">조각 친구들을 골라 보세요</text>
-        {problem.pieces.map((piece, index) => <text key={piece.instanceId} x={layout.slots[index]!.left + layout.slots[index]!.width / 2} y={layout.slots[index]!.top + 20} textAnchor="middle" className="tray-number">{index + 1}번 {placements[piece.instanceId] ? '✓' : ''}</text>)}
+        {Object.keys(placements).length === problem.pieces.length && !displayPreview ? <text className="tray-empty" x={layout.tray.left + layout.tray.width / 2} y={layout.tray.top + layout.tray.height / 2 + 5} textAnchor="middle" pointerEvents="none">모든 조각을 놓았어요 ✓</text> : problem.pieces.map((piece, index) => <text key={piece.instanceId} x={layout.slots[index]!.left + layout.slots[index]!.width / 2} y={layout.slots[index]!.top + 20} textAnchor="middle" className="tray-number">{index + 1}번 {placements[piece.instanceId] ? '✓' : ''}</text>)}
         {displayPreview && pieceCells(problem, displayPreview.instanceId, displayPreview.rotation).map((cell, index) => <rect key={`hint-${index}`} x={displayPreview.position.x + cell.col * 60 + 2} y={displayPreview.position.y + cell.row * 60 + 2} width="56" height="56" rx="10" fill={displayPreview.valid ? '#cdebd8' : '#f5d2c4'} stroke={displayPreview.valid ? '#356b46' : '#963f2e'} strokeWidth={displayPreview.valid ? 2 : 4} strokeDasharray={displayPreview.valid ? undefined : '6 4'} />)}
         {problem.pieces.map((piece, index) => {
           const rotation = rotationFor(problem, placements, trayTurns, piece.instanceId);

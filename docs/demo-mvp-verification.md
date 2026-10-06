@@ -22,3 +22,7 @@
 
 ## Plane 상태 대조 (v0.4.1)
 전체29개 중18Done/3In Progress/7Todo/1Cancelled. D16배포·게이트와D18문서·인도는부분진행으로갱신. 새버그6개 재현및우선순위/모듈연결,절전대기1개는사용자정상확인후Cancelled유지. [상세](./plane-status-audit.md) · [공개URL관찰](./plane-status-audit-evidence.json). 실기기QA와시연영상은미완료다.
+
+## v0.4.2 Plane 버그 6개 수정
+
+COGDEV-23·25~29 소스 수정 및 검증 완료. 도움말·진행 보호·빈 트레이·격자 중심 폭죽·고지·정적 HTTP 응답을 수정했다. 단위 67개, Chrome/WebKit 각29개, 실제 nginx HTTP 10개, lint/build 통과. 독립 리뷰의 비동기 진행 유실도 실패 회귀 테스트부터 수정하고 재검수했다. 공개 태그 배포 확인 예정. [상세 구현·검증](./issue-fixes.md)
