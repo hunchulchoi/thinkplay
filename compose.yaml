@@ -1,0 +1,48 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      # 공용 postgres — 정적 SPA라 현재 nginx에서 직접 쓰지 않지만
+      # 향후 API 추가 대비해 주입 (비밀번호는 URL-safe 문자만 사용)
+      DATABASE_URL: postgresql://${DB_USER:-thinkplay}:${DB_PASSWORD:?DB_PASSWORD required}@postgres:5432/${DB_NAME:-thinkplay}
+      DB_HOST: postgres
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USER: ${DB_USER:-thinkplay}
+      DB_NAME: ${DB_NAME:-thinkplay}
+      DB_PASSWORD: ${DB_PASSWORD}
+    init: true
+    restart: "no"
+    stop_grace_period: 30s
+    networks:
+      - traefik
+      - postgres
+    labels:
+      sablier.enable: "true"
+      sablier.group: thinkplay
+      traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik_default}
+      traefik.http.routers.thinkplay.rule: Host(`thinkplay.devfor.link`)
+      traefik.http.routers.thinkplay.entrypoints: web,websecure
+      traefik.http.routers.thinkplay.tls: "true"
+      traefik.http.routers.thinkplay.tls.certresolver: letsencrypt
+      traefik.http.routers.thinkplay.service: thinkplay
+      traefik.http.routers.thinkplay.middlewares: crowdsec-bouncer@file,global-ratelimit@file,sablier-thinkplay@file
+      traefik.http.services.thinkplay.loadbalancer.server.port: "80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik_default}
+  postgres:
+    external: true
+    name: ${POSTGRES_NETWORK:-postgres_default}
