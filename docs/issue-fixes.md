@@ -24,7 +24,7 @@
 
 UI 재현 테스트 9개와 실제 nginx HTTP 테스트에서 수정 전 실패를 확인한 뒤 구현했다. 검수에서 발견한 ‘다음 문제 로딩 중 편집 → 확인창 → 늦은 응답’ 사례도 별도의 실패하는 회귀 테스트부터 추가했다.
 
-전체 검증 결과와 공개 배포 확인은 아래에 추가한다. 데스크톱 Chrome/WebKit 자동화는 실제 iPad·Android 기기의 조작·성능·스피커 청음 검수를 대체하지 않는다. 해당 COGDEV-15와 출시 게이트 COGDEV-16의 완료 기준은 유지한다. 절전 해제 대기 COGDEV-24는 사용자 확인에 따른 Cancelled 상태를 유지한다.
+전체 검증 결과와 공개 배포 확인은 아래에 기록했다. 데스크톱 Chrome/WebKit 자동화는 실제 iPad·Android 기기의 조작·성능·스피커 청음 검수를 대체하지 않는다. 해당 COGDEV-15와 출시 게이트 COGDEV-16의 완료 기준은 유지한다. 절전 해제 대기 COGDEV-24는 사용자 확인에 따른 Cancelled 상태를 유지한다.
 
 ### 자동 검증 결과
 
@@ -47,4 +47,8 @@ UI 재현 테스트 9개와 실제 nginx HTTP 테스트에서 수정 전 실패�
 
 ![모든 조각을 놓은 빈 트레이](./assets/issue-fixes-phone-tray.png)
 
-공개 배포 확인: v0.4.2 태그 배포 후 검증 예정.
+## 공개 배포 확인
+
+`v0.4.2` 태그와 main 푸시 후 [공개 데모](https://thinkplay.devfor.link)에서 Chrome/WebKit 터치 모드의 같은 세 화면 크기를 검증했다. 도움말·확인창 취소·배치 보존·폭죽 중심·빈 트레이 안내와 회수를 확인했고 pageerror는 0건이었다. robots.txt는 200 text/plain, 없는 페이지·manifest·JS는 404로 응답했다. [측정 결과](./issue-fixes-live-evidence.json)
+
+공개 앱의 `index-D8PKJist.js`/`index-Cu-ehBZJ.css`는 로컬 production 산출물과 일치한다. 앱 릴리스 커밋은 `cf4c61c`(UI)와 `6a13ec4`(HTTP)다. Plane 버그 6개를 Done 처리했다. 전체 29개 이슈는 Done 24개, In Progress 3개, Todo 1개, Cancelled 1개다.

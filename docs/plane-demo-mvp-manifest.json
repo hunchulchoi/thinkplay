@@ -231,7 +231,7 @@
       "name": "[버그] 없는 주소와 /robots.txt가 200 + 앱 HTML로 응답됨",
       "module": "M05",
       "linked": true,
-      "state": "In Progress",
+      "state": "Done",
       "priority": "low"
     },
     "BUG06": {
@@ -240,7 +240,7 @@
       "name": "[버그] 상단 '자체 제작 데모' 고지 배지와 푸터 글자가 11px로 너무 작음",
       "module": "M04",
       "linked": true,
-      "state": "In Progress",
+      "state": "Done",
       "priority": "medium"
     },
     "BUG05": {
@@ -249,7 +249,7 @@
       "name": "[버그] 가로 화면에서 정답 폭죽이 보드가 아닌 화면 중앙(트레이 쪽)에서 터짐",
       "module": "M04",
       "linked": true,
-      "state": "In Progress",
+      "state": "Done",
       "priority": "medium"
     },
     "BUG04": {
@@ -258,7 +258,7 @@
       "name": "[버그] 모든 조각을 놓은 뒤 빈 트레이의 'N번 ✓' 라벨 위치가 흩어짐",
       "module": "M04",
       "linked": true,
-      "state": "In Progress",
+      "state": "Done",
       "priority": "low"
     },
     "BUG03": {
@@ -267,7 +267,7 @@
       "name": "[버그] '다시 하기'·'← 목록'이 확인 없이 바로 초기화·이동됨",
       "module": "M04",
       "linked": true,
-      "state": "In Progress",
+      "state": "Done",
       "priority": "high"
     },
     "BUG02": {
@@ -285,7 +285,7 @@
       "name": "[버그] '놀이 방법' 안내 카드가 화면 밖에 열려 눌러도 변화가 없어 보임",
       "module": "M04",
       "linked": true,
-      "state": "In Progress",
+      "state": "Done",
       "priority": "high"
     }
   },

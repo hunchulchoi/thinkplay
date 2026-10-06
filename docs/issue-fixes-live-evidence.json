@@ -1,0 +1,208 @@
+{
+  "base": "https://thinkplay.devfor.link",
+  "checkedAt": "2026-10-06T12:24:32.306Z",
+  "engines": [
+    {
+      "name": "Chrome",
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844,
+          "help": {
+            "x": 12,
+            "y": 202.78125,
+            "width": 366,
+            "height": 312.84375
+          },
+          "fonts": {
+            ".demo-banner": "13px",
+            "footer": "13px"
+          },
+          "centers": {
+            "grid": [
+              194.99999237060547,
+              435.6551513671875
+            ],
+            "burst": [
+              194.9921875,
+              435.6484375
+            ]
+          },
+          "nextBottom": 1079.6875
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "help": {
+            "x": 24,
+            "y": 154.1875,
+            "width": 720,
+            "height": 205.375
+          },
+          "fonts": {
+            ".demo-banner": "13px",
+            "footer": "13px"
+          },
+          "centers": {
+            "grid": [
+              384.00001525878906,
+              476.05423736572266
+            ],
+            "burst": [
+              383.9921875,
+              476.0390625
+            ]
+          },
+          "nextBottom": 1259.359375
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "help": {
+            "x": 52,
+            "y": 160,
+            "width": 920,
+            "height": 205.375
+          },
+          "fonts": {
+            ".demo-banner": "13px",
+            "footer": "13px"
+          },
+          "centers": {
+            "grid": [
+              256.81517028808594,
+              418.70337677001953
+            ],
+            "burst": [
+              256.8046875,
+              418.6953125
+            ]
+          },
+          "nextBottom": 764.09375
+        }
+      ],
+      "emptyTrayAndReturn": true,
+      "pageErrors": []
+    },
+    {
+      "name": "WebKit",
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844,
+          "help": {
+            "x": 12,
+            "y": 202.6875,
+            "width": 366,
+            "height": 311.84375
+          },
+          "fonts": {
+            ".demo-banner": "13px",
+            "footer": "13px"
+          },
+          "centers": {
+            "grid": [
+              194.99999237060547,
+              434.5614318847656
+            ],
+            "burst": [
+              194.9921875,
+              434.5546875
+            ]
+          },
+          "nextBottom": 1078.390625
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "help": {
+            "x": 24,
+            "y": 155.09375,
+            "width": 720,
+            "height": 204.375
+          },
+          "fonts": {
+            ".demo-banner": "13px",
+            "footer": "13px"
+          },
+          "centers": {
+            "grid": [
+              384.00001525878906,
+              475.9604797363281
+            ],
+            "burst": [
+              383.9921875,
+              475.9453125
+            ]
+          },
+          "nextBottom": 1259.0625
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "help": {
+            "x": 52,
+            "y": 160,
+            "width": 920,
+            "height": 204.375
+          },
+          "fonts": {
+            ".demo-banner": "13px",
+            "footer": "13px"
+          },
+          "centers": {
+            "grid": [
+              256.81517028808594,
+              417.70340728759766
+            ],
+            "burst": [
+              256.8046875,
+              417.6953125
+            ]
+          },
+          "nextBottom": 762.890625
+        }
+      ],
+      "emptyTrayAndReturn": true,
+      "pageErrors": []
+    }
+  ],
+  "http": [
+    {
+      "pathname": "/",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/favicon.svg",
+      "status": 200,
+      "type": "image/svg+xml"
+    },
+    {
+      "pathname": "/robots.txt",
+      "status": 200,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "pathname": "/not-a-real-page",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/manifest.webmanifest",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "pathname": "/assets/missing.js",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    }
+  ],
+  "release": "v0.4.2",
+  "app_commit": "cf4c61c",
+  "app_assets": [
+    "/assets/index-D8PKJist.js",
+    "/assets/index-Cu-ehBZJ.css"
+  ]
+}

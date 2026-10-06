@@ -1,7 +1,7 @@
 # 배포 — Portainer 스택 (devfor.link)
 
-Vite + React 정적 SPA. `Dockerfile`이 `npm run build` → `nginx:alpine`으로 `dist/`를 서빙한다
-(SPA fallback `try_files … /index.html`, `nginx.conf` 참고).
+Vite + React 정적 웹 앱. `Dockerfile`이 `npm run build` → `nginx:alpine`으로 `dist/`를 서빙한다
+(첫 화면과 실제 파일 제공, 없는 경로는 HTTP 404. `nginx.conf` 참고).
 
 `compose.yaml`은 devfor.link 공용 인프라(postgres/traefik/sablier, 전부 external 네트워크)에
 연결되는 Portainer 스택 형식이다. `env_file` 없이 스택 변수(`${VAR}`)로만 주입한다.
@@ -66,3 +66,9 @@ docker compose --env-file /dev/null config    # 필수 변수 누락 시 에러 
 - 공용 postgres에 `thinkplay` DB·유저 생성 완료(확인됨)
 - `conf/traefik/dynamic.yml`에 `sablier-thinkplay` 미들웨어 등록됨(추가 완료)
 - `thinkplay.devfor.link` DNS → 이 호스트
+
+## v0.4.2 HTTP 경로 정책
+
+현재 앱은 `/` 안에서 상태로 화면을 전환한다. 별도의 URL 라우터가 없어 미등록 주소를 `index.html`로 돌리지 않는다. 없는 페이지·manifest·이미지·JS는 한국어 안내와 404를 반환하고, `robots.txt`는 실제 text/plain 파일이다. 등록한 `/assets/` 파일은 immutable 캐시, 나머지 응답은 no-cache와 기존 보안 헤더를 유지한다.
+
+운영 설정 재검증: `npm run build && node --test tests/http-routing.node.mjs`. Docker가 필요하며 실제 nginx 테스트 컨테이너를 만들고 종료한다. [자세한 검증](./http-routing-fix.md)
