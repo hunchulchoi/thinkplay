@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "PZ02",
+  "title": "조각을 돌려요",
+  "difficulty": "medium",
+  "boardSize": 5,
+  "instruction": "첫 조각을 돌려 길을 이어 보세요.",
+  "ruleType": "connection-path-v1",
+  "pieces": [
+    {
+      "instanceId": "turn",
+      "shapeId": "turn",
+      "color": "#F5A65B",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "N",
+            "S"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "initialRotation": 0
+    },
+    {
+      "instanceId": "middle",
+      "shapeId": "middle",
+      "color": "#83B5A0",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    },
+    {
+      "instanceId": "finish",
+      "shapeId": "finish",
+      "color": "#E48C62",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    }
+  ],
+  "start": {
+    "row": 2,
+    "col": 1,
+    "port": "W"
+  },
+  "end": {
+    "row": 2,
+    "col": 3,
+    "port": "E"
+  },
+  "checkpoints": [],
+  "referenceSolutions": [
+    [
+      {
+        "instanceId": "turn",
+        "row": 2,
+        "col": 1,
+        "rotation": 90
+      },
+      {
+        "instanceId": "middle",
+        "row": 2,
+        "col": 2,
+        "rotation": 0
+      },
+      {
+        "instanceId": "finish",
+        "row": 2,
+        "col": 3,
+        "rotation": 0
+      }
+    ]
+  ]
+}

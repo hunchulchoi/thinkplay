@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "PZ03",
+  "title": "다른 길도 찾아요",
+  "difficulty": "hard",
+  "boardSize": 5,
+  "instruction": "조각 순서를 바꿔 서로 다른 길도 완성해 보세요.",
+  "ruleType": "connection-path-v1",
+  "pieces": [
+    {
+      "instanceId": "double-a",
+      "shapeId": "double-a",
+      "color": "#F5A65B",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "W",
+            "E"
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    },
+    {
+      "instanceId": "single-b",
+      "shapeId": "single-b",
+      "color": "#83B5A0",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    },
+    {
+      "instanceId": "double-c",
+      "shapeId": "double-c",
+      "color": "#E48C62",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "E",
+            "W"
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    }
+  ],
+  "start": {
+    "row": 2,
+    "col": 0,
+    "port": "W"
+  },
+  "end": {
+    "row": 2,
+    "col": 4,
+    "port": "E"
+  },
+  "checkpoints": [
+    {
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "referenceSolutions": [
+    [
+      {
+        "instanceId": "double-a",
+        "row": 2,
+        "col": 0,
+        "rotation": 0
+      },
+      {
+        "instanceId": "single-b",
+        "row": 2,
+        "col": 2,
+        "rotation": 0
+      },
+      {
+        "instanceId": "double-c",
+        "row": 2,
+        "col": 3,
+        "rotation": 0
+      }
+    ],
+    [
+      {
+        "instanceId": "single-b",
+        "row": 2,
+        "col": 0,
+        "rotation": 0
+      },
+      {
+        "instanceId": "double-a",
+        "row": 2,
+        "col": 1,
+        "rotation": 0
+      },
+      {
+        "instanceId": "double-c",
+        "row": 2,
+        "col": 3,
+        "rotation": 0
+      }
+    ],
+    [
+      {
+        "instanceId": "double-c",
+        "row": 2,
+        "col": 0,
+        "rotation": 0
+      },
+      {
+        "instanceId": "single-b",
+        "row": 2,
+        "col": 2,
+        "rotation": 0
+      },
+      {
+        "instanceId": "double-a",
+        "row": 2,
+        "col": 3,
+        "rotation": 0
+      }
+    ]
+  ]
+}

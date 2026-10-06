@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "PZ01",
+  "title": "길을 이어요",
+  "difficulty": "easy",
+  "boardSize": 5,
+  "instruction": "세 조각을 이어 시작에서 끝까지 연결해 보세요.",
+  "ruleType": "connection-path-v1",
+  "pieces": [
+    {
+      "instanceId": "left",
+      "shapeId": "left",
+      "color": "#F5A65B",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "W",
+            "E"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    },
+    {
+      "instanceId": "middle",
+      "shapeId": "middle",
+      "color": "#83B5A0",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    },
+    {
+      "instanceId": "right",
+      "shapeId": "right",
+      "color": "#E48C62",
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "ports": [
+            "E",
+            "W"
+          ]
+        }
+      ],
+      "allowedRotations": [
+        0
+      ],
+      "initialRotation": 0
+    }
+  ],
+  "start": {
+    "row": 2,
+    "col": 1,
+    "port": "W"
+  },
+  "end": {
+    "row": 2,
+    "col": 3,
+    "port": "E"
+  },
+  "checkpoints": [
+    {
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "referenceSolutions": [
+    [
+      {
+        "instanceId": "left",
+        "row": 2,
+        "col": 1,
+        "rotation": 0
+      },
+      {
+        "instanceId": "middle",
+        "row": 2,
+        "col": 2,
+        "rotation": 0
+      },
+      {
+        "instanceId": "right",
+        "row": 2,
+        "col": 3,
+        "rotation": 0
+      }
+    ]
+  ]
+}
