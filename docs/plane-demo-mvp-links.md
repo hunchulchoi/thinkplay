@@ -40,3 +40,5 @@
 - [D01 자체 데모 규칙과 화면 흐름](https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b/pages/4ce95924-3a9c-41e5-b108-787d12f0b0bb/)
 - [ThinkPlay 지원용 데모 MVP PRD](https://plane.devfor.link/zodiac/pages/bc1b9375-ce23-4d62-aca2-e0c9ea35e802/)
 - [ThinkPlay 지원용 데모 MVP 개발 계획](https://plane.devfor.link/zodiac/pages/1c971a65-a27a-4234-a748-9f85aeff4bcd/)
+
+- COGDEV-19 UX01 조작·피드백 개선 · Issue ID: de737615-624e-42e9-a5e2-e114813fb146 · Page ID: fbafdf25-b0f6-4873-ac29-b61e13d649c0

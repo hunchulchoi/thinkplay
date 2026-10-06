@@ -152,6 +152,13 @@
       "name": "[데모 D18] 실행·배포·콘텐츠 추가 및 인도 가이드",
       "module": "M06",
       "linked": true
+    },
+    "UX01": {
+      "id": "de737615-624e-42e9-a5e2-e114813fb146",
+      "identifier": "COGDEV-19",
+      "name": "[데모 UX01] 보이는 연결 경로와 선택 기반 퍼즐 조작 개선",
+      "module": "M04",
+      "linked": true
     }
   },
   "pages": {
@@ -178,6 +185,10 @@
     "d10": {
       "id": "fea93bb2-db97-457f-8b51-1d7af79ecb0b",
       "name": "D10 자체 문제 PZ01~PZ03"
+    },
+    "ux01": {
+      "id": "fbafdf25-b0f6-4873-ac29-b61e13d649c0",
+      "name": "UX01 퍼즐 조작·피드백 개선"
     }
   },
   "project_url": "https://plane.devfor.link/zodiac/projects/762273d4-bdbb-4218-a6e8-b4c22c5a214b"

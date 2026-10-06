@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-브라우저에서 표시된 로컬 주소를 열고 보드 아래 트레이의 주황색 조각을 드래그해 봅니다. 렌더링 비교에서 SVG 또는 PixiJS를 고를 수 있습니다. 기본은 SVG입니다. PixiJS는 비교 모드를 선택할 때 불러옵니다.
+브라우저에서 표시된 주소를 열고 퍼즐을 고릅니다. 조각이나 번호를 선택한 뒤 빈칸을 누르거나, 조각을 끌어서 놓을 수 있습니다. 조각 위 흰 선을 시작에서 끝까지 연결하세요. 돌릴 수 있는 조각을 선택하면 회전 버튼이 나타납니다. 기본 화면은 SVG이고, PixiJS 비교 렌더러는 코드에 별도로 남아 있습니다.
 
 ## 확인 명령
 
@@ -17,7 +17,10 @@ npm run dev
 npm test
 npm run lint
 npm run build
+npm run test:e2e
 ```
+
+브라우저 테스트는 설치된 Google Chrome을 기본으로 사용합니다. 별도 Chromium을 쓰려면 `npx playwright install chromium` 후 `PLAYWRIGHT_CHANNEL=chromium npm run test:e2e`를 실행합니다. 문제 완료 흐름, 선택/키보드/드래그, 취소·리사이즈, 회전 복구, 늦은 로딩 응답과 화면별 조각 잘림을 확인합니다.
 
 ## 기술 문서
 
@@ -28,5 +31,6 @@ npm run build
 - [문제 데이터 계약](docs/problem-data-contract.md)
 - [자체 문제 PZ01~PZ03](docs/sample-problems.md)
 - [Plane 이슈·페이지 링크](docs/plane-demo-mvp-links.md)
+- [UX01 조작·피드백 개선](docs/ux-improvements.md)
 
 실제 iPad/Android 태블릿 검증은 아직 완료되지 않았습니다. 수행 전 Safari/Chrome 호환성을 보장하지 않습니다.
